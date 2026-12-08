@@ -57,6 +57,19 @@ ul.plain ul li::before { content: ""; position: absolute; left: 0; top: 0.8em; w
 .toggle button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .map-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
 #map { height: 62vh; min-height: 340px; max-height: 620px; border: 1px solid var(--hair); background: #eee; z-index: 0; }
+.map-box { position: relative; }
+.fs-top, .fs-info { display: none; }
+.map-box.full { position: fixed; inset: 0; z-index: 900; background: var(--paper); }
+.map-box.full #map { height: 100%; max-height: none; min-height: 0; border: 0; }
+.map-box.full .fs-top { display: flex; position: absolute; top: 10px; right: 10px; z-index: 950; background: #fff; border: 1px solid var(--ink); }
+.fs-top button { border: 0; border-left: 1px solid var(--hair); background: none; font: 500 14px var(--sans); color: var(--mute); padding: 10px 12px; cursor: pointer; }
+.fs-top button:first-child { border-left: 0; }
+.fs-top button[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
+.fs-top #fsClose { color: #fff; background: var(--accent); border-left: 0; }
+.map-box.full .fs-info:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; position: absolute; left: 10px; right: 10px; bottom: 28px; z-index: 950; background: #fff; border: 1px solid var(--ink); padding: 10px 12px; font-size: 15px; }
+.fs-info b { color: var(--accent); }
+.fs-info span { font-weight: 600; flex: 1; min-width: 10em; }
+.fs-info button { border: 1px solid var(--accent); background: none; color: var(--accent); font: 500 14px var(--sans); padding: 8px 12px; cursor: pointer; }
 .leaflet-container { font-family: var(--sans); }
 .leaflet-bar, .leaflet-bar a, .leaflet-control-attribution { border-radius: 0 !important; box-shadow: none !important; }
 .leaflet-bar { border: 1px solid var(--ink) !important; }
@@ -173,12 +186,16 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     <h2>Streckenkarte</h2>
     <div class="map-head">
       <p class="lead" style="margin:0">Abschnitt in der Karte oder in der Liste wählen.</p>
-      <div class="toggle" role="group" aria-label="Kartenhintergrund">Karte:<button type="button" data-base="grau" aria-pressed="true">Grau</button><button type="button" data-base="ortho" aria-pressed="false">Luftbild</button></div>
+      <div class="toggle" role="group" aria-label="Kartenhintergrund">Karte:<button type="button" data-base="grau" aria-pressed="true">Grau</button><button type="button" data-base="ortho" aria-pressed="false">Luftbild</button><button type="button" id="fsOpen">Vollbild</button></div>
     </div>
     <div class="map-grid">
       <div>
-        <div id="map" role="application" aria-label="Karte der Strecke"></div>
-        <p class="map-note">Krems ca. 3.000 m und Fischlmayrbach ca. 1,5 km. Linienführung und Lage der Abschnitte sind von der Karte abgegriffen und dienen der Orientierung; maßgeblich sind die Angaben im Fischereibuch. Am Smartphone: Karte mit zwei Fingern verschieben und zoomen.</p>
+        <div class="map-box" id="mapBox">
+          <div id="map" role="application" aria-label="Karte der Strecke"></div>
+          <div class="fs-top"><button type="button" data-base2="grau" aria-pressed="true">Grau</button><button type="button" data-base2="ortho" aria-pressed="false">Luftbild</button><button type="button" id="fsClose">Vollbild schließen</button></div>
+          <div class="fs-info" id="fsInfo" hidden><b id="fsNr"></b><span id="fsTitle"></span><button type="button" id="fsDetail">Beschreibung und Fotos</button></div>
+        </div>
+        <p class="map-note">Krems ca. 3.000 m und Fischlmayrbach ca. 1,5 km. Linienführung und Lage der Abschnitte sind von der Karte abgegriffen und dienen der Orientierung; maßgeblich sind die Angaben im Fischereibuch. Über «Vollbild» lässt sich die Karte groß öffnen und frei verschieben.</p>
       </div>
       <ol class="sections" id="list"></ol>
     </div>
@@ -312,15 +329,13 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     ortho: L.tileLayer('https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', { maxZoom: 19, attribution: att })
   };
   bases.grau.addTo(map);
-  Array.prototype.forEach.call(document.querySelectorAll('[data-base]'), function (b) {
-    b.onclick = function () {
-      var k = b.getAttribute('data-base');
-      Object.keys(bases).forEach(function (n) { if (map.hasLayer(bases[n])) map.removeLayer(bases[n]); });
-      bases[k].addTo(map); bases[k].bringToBack();
-      Array.prototype.forEach.call(document.querySelectorAll('[data-base]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      halo.setStyle({ opacity: k === 'ortho' ? 0.9 : 0 });
-    };
-  });
+  function setBase(k) {
+    Object.keys(bases).forEach(function (n) { if (map.hasLayer(bases[n])) map.removeLayer(bases[n]); });
+    bases[k].addTo(map); bases[k].bringToBack();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-base],[data-base2]'), function (x) { x.setAttribute('aria-pressed', (x.getAttribute('data-base') || x.getAttribute('data-base2')) === k ? 'true' : 'false'); });
+    halo.setStyle({ opacity: k === 'ortho' ? 0.9 : 0 });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-base],[data-base2]'), function (b) { b.onclick = function () { setBase(b.getAttribute('data-base') || b.getAttribute('data-base2')); }; });
   var all = D.krems.concat(D.fischlmayrbach);
   var halo = L.polyline([D.krems, D.fischlmayrbach], { color: '#fff', weight: 7, opacity: 0, interactive: false }).addTo(map);
   var krems = L.polyline(D.krems, { color: ACC, weight: 3.5, opacity: 0.95 }).addTo(map);
@@ -334,6 +349,19 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
   tick(D.grenzen.unten.punkt, 'Untergrenze');
   var bounds = L.latLngBounds(all).pad(0.06); map.fitBounds(bounds);
 
+  // Vollbild
+  var box = document.getElementById('mapBox'), full = false;
+  function setFull(on) {
+    full = on; box.classList.toggle('full', on); document.body.style.overflow = on ? 'hidden' : '';
+    if (on) { map.dragging.enable(); map.scrollWheelZoom.enable(); } else { if (L.Browser.mobile) map.dragging.disable(); map.scrollWheelZoom.disable(); }
+    setTimeout(function () { map.invalidateSize(); if (!cur || !on) map.fitBounds(bounds, { animate: false }); else focusOn(cur); }, 60);
+    if (on) document.getElementById('fsClose').focus(); else document.getElementById('fsOpen').focus();
+  }
+  document.getElementById('fsOpen').onclick = function () { setFull(true); };
+  document.getElementById('fsClose').onclick = function () { setFull(false); };
+  document.getElementById('fsDetail').onclick = function () { setFull(false); setTimeout(function () { detail.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && full && lb.hidden) setFull(false); });
+
   var pins = {}, cur = null, list = document.getElementById('list'), detail = document.getElementById('detail');
   D.abschnitte.forEach(function (s) {
     var m = L.marker(s.marker, { icon: L.divIcon({ className: '', html: '<div class="pin">' + s.nr + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }), title: s.nr + ' ' + s.titel, alt: 'Abschnitt ' + s.nr + ': ' + s.titel, keyboard: true }).addTo(map);
@@ -346,6 +374,12 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
   });
   bach.on('click', function () { select('fischlmayrbach', true); });
 
+  function segOf(s) { return s.von != null && s.bis != null ? D.krems.slice(s.von, s.bis + 1) : (s.id === 'fischlmayrbach' ? D.fischlmayrbach : []); }
+  function focusOn(id) {
+    var s = null; D.abschnitte.forEach(function (x) { if (x.id === id) s = x; }); if (!s) return;
+    var seg = segOf(s);
+    if (seg.length > 1) map.flyToBounds(L.latLngBounds(seg.concat([s.marker])).pad(0.35), { maxZoom: 17, duration: 0.6 }); else map.flyTo(s.marker, 16, { duration: 0.6 });
+  }
   function select(id, fromMap, init) {
     var s = null; D.abschnitte.forEach(function (x) { if (x.id === id) s = x; }); if (!s) return;
     cur = id;
@@ -353,7 +387,8 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     Array.prototype.forEach.call(list.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', b.getAttribute('data-id') === id ? 'true' : 'false'); });
     var seg = s.von != null && s.bis != null ? D.krems.slice(s.von, s.bis + 1) : (id === 'fischlmayrbach' ? D.fischlmayrbach : []);
     hi.setLatLngs(seg);
-    if (seg.length > 1) map.flyToBounds(L.latLngBounds(seg.concat([s.marker])).pad(0.35), { maxZoom: 17, duration: 0.6 }); else map.flyTo(s.marker, 16, { duration: 0.6 });
+    focusOn(id);
+    document.getElementById('fsNr').textContent = s.nr; document.getElementById('fsTitle').textContent = s.titel; document.getElementById('fsInfo').hidden = false;
     detail.textContent = '';
     detail.appendChild(el('div', 'nr', 'Abschnitt ' + s.nr));
     detail.appendChild(el('h3', null, s.titel));
@@ -361,7 +396,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     if (s.fotos && s.fotos.length) { var g = el('div', 'gallery'); gallery(g, s.fotos); detail.appendChild(g); }
     var vs = (s.videos || []).map(videoFig).filter(Boolean);
     if (vs.length) { var vb = el('div', 'videos'); vs.forEach(function (f) { vb.appendChild(f); }); detail.appendChild(vb); }
-    if (init) return;
+    if (init || full) return;
     if (!fromMap || window.innerWidth < 1000) { var r = detail.getBoundingClientRect(); if (r.top > window.innerHeight * 0.75 || r.top < 0) detail.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
   select(D.abschnitte[0].id, true, true);

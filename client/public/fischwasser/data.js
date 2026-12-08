@@ -5,8 +5,8 @@
   KOORDINATEN: immer [Breite, Länge] in WGS84 (Dezimalgrad), wie in Google Maps.
   - grenzen.oben: aus dem Fischereibuch (Gauß-Krüger M31, EPSG:31255) umgerechnet.
   - krems / fischlmayrbach: Linienzüge in Fließrichtung, von der Karte basemap.at abgegriffen.
-  - abschnitte[].marker: Lage des nummerierten Punktes. Die Punkte 2 bis 4 sind GESCHÄTZT
-    und sollten vor Ort geprüft und hier feinjustiert werden.
+  - abschnitte[].marker: Lage des nummerierten Punktes. Untergrenze, Hechttümpel, Fliegenstrecke und
+    Felbermayr-Reit sind nach den Angaben des Fischereiberechtigten gesetzt.
   - abschnitte[].von / bis: Nummern der Punkte im Linienzug "krems" (erster Punkt = 0),
     zwischen denen der Abschnitt auf der Karte hervorgehoben wird.
 
@@ -23,7 +23,7 @@ window.FISCHWASSER = {
 
   grenzen: {
     oben: { titel: "Obergrenze: ehemaliger Lindlmair-Infang", punkte: [[48.117336, 14.210773], [48.117132, 14.211036]] },
-    unten: { titel: "Untergrenze: 50 m oberhalb des Obermühlwehres, Fluss-km 17,070", punkt: [48.135272, 14.230929] }
+    unten: { titel: "Untergrenze: 50 m oberhalb des Obermühlwehres, Fluss-km 17,070", punkt: [48.13064, 14.226017] }
   },
 
   krems: [
@@ -74,20 +74,7 @@ window.FISCHWASSER = {
       [48.130294, 14.225268],
       [48.130508, 14.225558],
       [48.130546, 14.225674],
-      [48.130690, 14.226210],
-      [48.130797, 14.226854],
-      [48.130812, 14.227605],
-      [48.130905, 14.228410],
-      [48.131012, 14.229000],
-      [48.131299, 14.229429],
-      [48.131872, 14.229858],
-      [48.132445, 14.230180],
-      [48.133018, 14.230448],
-      [48.133353, 14.230414],
-      [48.133854, 14.230521],
-      [48.134355, 14.230661],
-      [48.134857, 14.230822],
-      [48.135272, 14.230929]
+      [48.130640, 14.226017]
     ],
 
   fischlmayrbach: [
@@ -115,7 +102,7 @@ window.FISCHWASSER = {
       id: "wehr", nr: 1,
       titel: "Bereich Obermühlwehr / Staubereich",
       text: "Breiter, ruhig fließender Staubereich oberhalb des Obermühlwehres mit Totholz und flachen Uferzonen. Die Untergrenze des Reviers liegt 50 m oberhalb der Wehrkrone (Fluss-km 17,070).",
-      marker: [48.13345, 14.2304], von: 50, bis: 60,
+      marker: [48.12985, 14.2247], von: 39, bis: 47,
       fotos: [
         {"datei": "Wehr.jpg", "vorschau": "Wehr_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Staubereich mit Totholz, Blick flussabwärts Richtung Neuhofen"},
         {"datei": "Wehr_vor_Krone.jpg", "vorschau": "Wehr_vor_Krone_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Staubereich vor der Wehrkrone"},
@@ -130,7 +117,7 @@ window.FISCHWASSER = {
       id: "hechttuempel", nr: 2,
       titel: "Hechttümpel & tiefe Gumpen",
       text: "Tiefe Außenkurve mit Blockwurf und unterspültem Ufer. Der Hechttümpel ist einer der tiefen Gumpen der Strecke.",
-      marker: [48.12985, 14.2233], von: 39, bis: 50,
+      marker: [48.12915, 14.22225], von: 36, bis: 39,
       fotos: [
         {"datei": "Hechttuempel.jpg", "vorschau": "Hechttuempel_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Hechttümpel mit Blockwurf am Prallufer"}
       ],
@@ -139,8 +126,8 @@ window.FISCHWASSER = {
     {
       id: "fliegenstrecke", nr: 3,
       titel: "Fliegenstrecke & Schotterbänke",
-      text: "Flacher, rascher fließender Abschnitt mit Schotterbänken und wechselnden Tiefen unter dichtem Uferbewuchs.",
-      marker: [48.1284, 14.2227], von: 32, bis: 39,
+      text: "Langer, gestreckter und rasch fließender Abschnitt im oberen Teil des Reviers mit Schotterbänken und wechselnden Tiefen unter dichtem Uferbewuchs.",
+      marker: [48.11955, 14.2164], von: 3, bis: 12,
       fotos: [
         {"datei": "Fliegenstrecke.jpg", "vorschau": "Fliegenstrecke_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Fliegenstrecke mit Schotterbank"},
         {"datei": "Fliegenstrecke_2.jpg", "vorschau": "Fliegenstrecke_2_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Fliegenstrecke unter überhängenden Bäumen"}
@@ -148,15 +135,16 @@ window.FISCHWASSER = {
       videos: []
     },
     {
-      id: "oberhuber", nr: 4,
-      titel: "Abschnitt Oberhuber & Eisenhuber",
-      text: "Bewaldeter Abschnitt mit ruhigen Kurven, Rinnern und durchgehender Beschattung; Zugang über uferbegleitende Wege und Wiesen.",
-      marker: [48.1264, 14.2228], von: 24, bis: 32,
+      id: "felbermayrreit", nr: 4,
+      titel: "Felbermayr-Reit",
+      text: "Flussbogen mit aufgelöster Blocksteinrampe: rasch überströmte Rausche, Blockwurf am Prallufer und vorgelagerte Schotterbänke, davor und danach ruhigere, tiefere Züge. Offene Wiesenufer mit gutem Zugang.",
+      marker: [48.1247, 14.2259], von: 22, bis: 25,
       fotos: [
-        {"datei": "Krems_Oberhuber.jpg", "vorschau": "Krems_Oberhuber_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Krems beim Oberhuber, Luftbild"},
-        {"datei": "Krems_Eisenhuber.jpg", "vorschau": "Krems_Eisenhuber_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Krems beim Eisenhuber"},
-        {"datei": "Krems_Eisenhuber_Wiese.jpg", "vorschau": "Krems_Eisenhuber_Wiese_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Krems an der Eisenhuber-Wiese"},
-        {"datei": "Krems_Eisenhuber_Kurve.jpg", "vorschau": "Krems_Eisenhuber_Kurve_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Kurve beim Eisenhuber"}
+        {"datei": "Felbermayr_Reit.jpg", "vorschau": "Felbermayr_Reit_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr-Reit: Rausche"},
+        {"datei": "Felbermayr_Reit_II.jpg", "vorschau": "Felbermayr_Reit_II_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr-Reit: Blockwurf und Schotterbank"},
+        {"datei": "Felbermayr_Reit_Land.jpg", "vorschau": "Felbermayr_Reit_Land_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr-Reit vom Ufer"},
+        {"datei": "Felbermayr_Reit_Neuhofen.jpg", "vorschau": "Felbermayr_Reit_Neuhofen_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr-Reit, Blick Richtung Neuhofen"},
+        {"datei": "Felbermayr_Reit_Luftbild.jpg", "vorschau": "Felbermayr_Reit_Luftbild_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr-Reit, Luftbild"}
       ],
       videos: []
     },
@@ -174,11 +162,10 @@ window.FISCHWASSER = {
 
   weitere: [
     {"datei": "Obere_Reviergrenze.jpg", "vorschau": "Obere_Reviergrenze_k.jpg", "breite": 1800, "hoehe": 810, "titel": "Obere Reviergrenze"},
-    {"datei": "Felbermayr_Reit.jpg", "vorschau": "Felbermayr_Reit_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr Reit: Rausche"},
-    {"datei": "Felbermayr_Reit_II.jpg", "vorschau": "Felbermayr_Reit_II_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr Reit: Blockwurf und Schotterbank"},
-    {"datei": "Felbermayr_Reit_Land.jpg", "vorschau": "Felbermayr_Reit_Land_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr Reit vom Ufer"},
-    {"datei": "Felbermayr_Reit_Neuhofen.jpg", "vorschau": "Felbermayr_Reit_Neuhofen_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr Reit, Blick Richtung Neuhofen"},
-    {"datei": "Felbermayr_Reit_Luftbild.jpg", "vorschau": "Felbermayr_Reit_Luftbild_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr Reit, Luftbild"},
+    {"datei": "Krems_Oberhuber.jpg", "vorschau": "Krems_Oberhuber_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Krems beim Oberhuber, Luftbild"},
+    {"datei": "Krems_Eisenhuber.jpg", "vorschau": "Krems_Eisenhuber_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Krems beim Eisenhuber"},
+    {"datei": "Krems_Eisenhuber_Wiese.jpg", "vorschau": "Krems_Eisenhuber_Wiese_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Krems an der Eisenhuber-Wiese"},
+    {"datei": "Krems_Eisenhuber_Kurve.jpg", "vorschau": "Krems_Eisenhuber_Kurve_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Kurve beim Eisenhuber"},
     {"datei": "Krems_Wald.jpg", "vorschau": "Krems_Wald_k.jpg", "breite": 1014, "hoehe": 1352, "titel": "Krems im Wald"},
     {"datei": "Krems_Richtung_Kematen.jpg", "vorschau": "Krems_Richtung_Kematen_k.jpg", "breite": 1014, "hoehe": 1352, "titel": "Krems Richtung Kematen"},
     {"datei": "Muendung_Piberbach.jpg", "vorschau": "Muendung_Piberbach_k.jpg", "breite": 1600, "hoehe": 1200, "titel": "Mündung des Piberbaches, Luftbild"},
