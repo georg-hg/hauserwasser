@@ -63,7 +63,7 @@ ul.plain ul li::before { content: ""; position: absolute; left: 0; top: 0.8em; w
 .leaflet-bar a { color: var(--ink); }
 .pin { width: 26px; height: 26px; background: #fff; border: 1.5px solid var(--accent); color: var(--accent); font: 600 13px/23px var(--sans); text-align: center; }
 .pin.on { background: var(--accent); color: #fff; }
-.lbl { font: 500 11px/1.2 var(--sans); color: var(--ink); background: rgba(255,255,255,.92); border: 1px solid var(--ink); padding: 3px 6px; white-space: nowrap; }
+.lbl { width: max-content; font: 500 11px/1.2 var(--sans); color: var(--ink); background: rgba(255,255,255,.92); border: 1px solid var(--ink); padding: 3px 6px; white-space: nowrap; }
 .map-note { font-size: 12.5px; color: var(--mute); margin-top: 8px; max-width: none; }
 ol.sections { list-style: none; border-top: 1px solid var(--hair); }
 ol.sections li { border-bottom: 1px solid var(--hair); }
@@ -305,6 +305,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
   // Karte
   var ACC = '#1F3A2E';
   var map = L.map('map', { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomSnap: 0.25 });
+  map.attributionControl.setPrefix(false);
   var att = 'Grundkarte: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a>';
   var bases = {
     grau: L.tileLayer('https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png', { maxZoom: 19, attribution: att }),
