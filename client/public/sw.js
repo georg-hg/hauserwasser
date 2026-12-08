@@ -40,6 +40,9 @@ self.addEventListener('fetch', (event) => {
   // Öffentliches Trübungsmonitoring immer frisch vom Netz laden (kein Cache)
   if (url.pathname === '/truebungsmonitoring.html') return;
 
+  // Ausschreibung Fischwasser (statische Seite mit Fotos, Videos, PDF): nicht cachen
+  if (url.pathname.startsWith('/fischwasser/')) return;
+
   // API calls: network-first with timeout fallback
   if (url.pathname.startsWith('/api') || url.hostname !== self.location.hostname) {
     event.respondWith(

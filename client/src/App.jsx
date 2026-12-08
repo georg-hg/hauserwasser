@@ -19,6 +19,7 @@ import Revier from './components/revier/Revier';
 import Profile from './components/profile/Profile';
 import InstallPrompt from './components/pwa/InstallPrompt';
 import PublicMonitoring from './components/monitoring/PublicMonitoring';
+import PublicFischwasser from './components/fischwasser/PublicFischwasser';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -66,6 +67,7 @@ export default function App() {
         <Routes>
           {/* Öffentlich, ohne Login */}
           <Route path="/monitoring" element={<PublicMonitoring />} />
+          <Route path="/fischwasser" element={<PublicFischwasser />} />
 
           {/* Auth */}
           <Route path="/login" element={user ? <Navigate to="/" /> : <Login />} />
