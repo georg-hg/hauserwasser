@@ -143,6 +143,7 @@ button { font-family: inherit; }
 .ph-item button { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; padding: 0; background: var(--s100); cursor: zoom-in; overflow: hidden; }
 .ph-item button:focus-visible { outline: 2px solid var(--s950); outline-offset: 2px; }
 .ph-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph-item video { display: block; width: 100%; aspect-ratio: 4 / 3; background: #0f172a; object-fit: contain; }
 .ph-item figcaption { font-size: 12px; line-height: 1.45; color: var(--s600); margin-top: 6px; overflow-wrap: anywhere; }
 .ph-item figcaption b { font-family: var(--mono); font-weight: 600; color: var(--s950); font-variant-numeric: tabular-nums; }
 .ph-box { position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
@@ -547,7 +548,7 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--s9
     <div class="ph-nav"><button type="button" id="phPrev">← Zurück</button><button type="button" id="phNext">Weiter →</button><button type="button" id="phClose">Schließen</button></div>
   </div>
 
-  <footer class="footer">Stand 13.12.2026 · Messdaten bis <span id="dataTo"></span> · Trübung: TB Zauner Sonden · Niederschlag und Temperatur: GeoSphere Austria (CC BY 4.0) · Abfluss, Pegel, Wassertemperatur und Niederschlag Neuhofen: Hydrographischer Dienst OÖ · Fotos: Georg Hauser · Auftraggeber: Georg Hauser, Hauserwasser</footer>
+  <footer class="footer">Stand 13.12.2026 · Messdaten bis <span id="dataTo"></span> · Trübung: TB Zauner Sonden · Niederschlag und Temperatur: GeoSphere Austria (CC BY 4.0) · Abfluss, Pegel, Wassertemperatur und Niederschlag Neuhofen: Hydrographischer Dienst OÖ · Fotos und Videos: Georg Hauser · Auftraggeber: Georg Hauser, Hauserwasser</footer>
 </main>
 
 <script>
@@ -1452,6 +1453,18 @@ const RAIN = {"station":"Kremsmünster (GeoSphere Austria, Station 204)","mm":{"
   function dayVal(st, date) { var v = null; srcData(st).some(function (x) { if (x.date === date) { v = x; return true; } return false; }); return v && v.readings ? v.avgNtu : null; }
   function phDay(d) { return ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][toDate(d).getDay()] + ', ' + dmy(d); }
   function phLabel(ph) { return phDay(ph.date) + (ph.time ? ', ' + ph.time + ' Uhr' : ''); }
+  var vids = [];
+  function loadVideos() {
+    if (!window.fetch || !/^https?:$/.test(location.protocol)) return;
+    fetch('/monitoring-media/videos.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) {
+        vids = (Array.isArray(j) ? j : []).filter(function (x) { return x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && /^[\w.-]+\.mp4$/.test(x.file) && (!x.poster || /^[\w.-]+\.jpg$/.test(x.poster)); })
+          .map(function (x) { return { video: true, date: x.date, time: /^\d\d:\d\d$/.test(x.time || '') ? x.time : null, file: x.file, poster: x.poster, location: x.location ? String(x.location) : null, note: x.note ? String(x.note) : null }; });
+        if (photos != null) renderPhotos();
+      })
+      .catch(function () {});
+  }
   function loadPhotos() {
     if (!window.fetch) { photoErr = true; renderPhotos(); return; }
     fetch(PHOTO_API + '/api/monitoring-photos', { credentials: 'omit' })
@@ -1472,10 +1485,12 @@ const RAIN = {"station":"Kremsmünster (GeoSphere Austria, Station 204)","mm":{"
       return;
     }
     var from = periodStart();
-    var list = photos.filter(function (x) { return x.date >= from; });
+    var nPh = photos.filter(function (x) { return x.date >= from; }).length, nV = vids.filter(function (x) { return x.date >= from; }).length;
+    var list = photos.concat(vids).filter(function (x) { return x.date >= from; });
+    list.sort(function (a, b) { return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.time || '').localeCompare(a.time || ''); });
     var nDays = {}; list.forEach(function (x) { nDays[x.date] = 1; });
     sub.textContent = list.length
-      ? list.length + (list.length === 1 ? ' Foto' : ' Fotos') + ' an ' + Object.keys(nDays).length + (Object.keys(nDays).length === 1 ? ' Tag' : ' Tagen') + ' im gewählten Zeitraum' + (photos.length > list.length ? ' · ' + photos.length + ' insgesamt' : '')
+      ? nPh + (nPh === 1 ? ' Foto' : ' Fotos') + (nV ? ' und ' + nV + (nV === 1 ? ' Video' : ' Videos') : '') + ' an ' + Object.keys(nDays).length + (Object.keys(nDays).length === 1 ? ' Tag' : ' Tagen') + ' im gewählten Zeitraum' + (photos.length > nPh ? ' · ' + photos.length + ' Fotos insgesamt' : '')
       : 'Fotos der Krems im Revier Hauserwasser, Tag für Tag';
     if (!list.length) { box.appendChild(el('p', 'takt-text', photos.length ? 'Im gewählten Zeitraum liegen keine Fotos vor.' : 'Noch keine Fotos vorhanden.')); return; }
     var cur = null, grid = null;
@@ -1500,6 +1515,14 @@ const RAIN = {"station":"Kremsmünster (GeoSphere Austria, Station 204)","mm":{"
         }
         grid = el('div', 'ph-grid');
         day.appendChild(head); day.appendChild(grid); box.appendChild(day);
+      }
+      if (ph.video) {
+        var vf = el('figure', 'ph-item'), v = el('video'), vc = el('figcaption');
+        v.controls = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = '/monitoring-media/' + ph.file; if (ph.poster) v.poster = '/monitoring-media/' + ph.poster;
+        vc.appendChild(el('b', null, ph.time ? ph.time + ' Uhr' : 'ohne Uhrzeit'));
+        if (ph.location) vc.appendChild(document.createTextNode(' · ' + ph.location));
+        if (ph.note) { vc.appendChild(el('br')); vc.appendChild(document.createTextNode(ph.note)); }
+        vf.appendChild(v); vf.appendChild(vc); grid.appendChild(vf); return;
       }
       var i = phShown.length; phShown.push(ph);
       var fig = el('figure', 'ph-item'), btn = el('button'), img = el('img'), cap = el('figcaption');
@@ -1608,6 +1631,7 @@ const RAIN = {"station":"Kremsmünster (GeoSphere Austria, Station 204)","mm":{"
 
   render();
   loadPhotos();
+  loadVideos();
 })();
 </script>
 </body>

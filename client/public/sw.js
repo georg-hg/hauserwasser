@@ -42,6 +42,7 @@ self.addEventListener('fetch', (event) => {
 
   // Ausschreibung Fischwasser (statische Seite mit Fotos, Videos, PDF): nicht cachen
   if (url.pathname.startsWith('/fischwasser/')) return;
+  if (url.pathname.startsWith('/monitoring-media/')) return;
 
   // API calls: network-first with timeout fallback
   if (url.pathname.startsWith('/api') || url.hostname !== self.location.hostname) {
