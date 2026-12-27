@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öffentliche Ausschreibung – Fischwasser zu verpachten · Krems samt Fischlmayrbach</title>
-<meta name="description" content="Öffentliche Ausschreibung: Fischwasser Krems samt Fischlmayrbach, Bezirk Linz-Land, Ordnungsnummer 30/5. Eckdaten, Streckenkarte, Fotos, Pachtkonditionen und Anforderungen an ein verbindliches Angebot.">
+<title>Jahreskarte 2027 · Hauserwasser – Krems samt Fischlmayrbach</title>
+<meta name="description" content="Jahreskarte 2027 für das Hauserwasser: Krems samt Fischlmayrbach in Neuhofen an der Krems und Piberbach. Preis, Saison, Schonzeiten und Mindestmaße, Fischereiordnung, Streckenkarte und Fotos.">
 <link rel="stylesheet" href="/fischwasser/vendor/leaflet.css">
 <style>
 :root { --paper: #FAFAFA; --ink: #1A1A1A; --mute: #5c5c5c; --accent: #1F3A2E; --line: #1F3A2E; --hair: #d4d4d0;
@@ -105,6 +105,36 @@ ol.sections button[aria-current="true"] span { text-decoration: underline; text-
 .dates b { font-size: 18px; font-weight: 600; }
 footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40px; font-size: 12.5px; color: var(--mute); }
 
+/* Jahreskarte, Schonzeiten, Fischereiordnung */
+.note { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin-bottom: 20px; font-size: 16px; max-width: 70ch; }
+.sz-sum { display: grid; grid-template-columns: 1fr; gap: 0; margin-bottom: 22px; }
+.sz-sum div { padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.sz-sum small { display: block; font-size: 13px; color: var(--mute); }
+.sz-sum b { font-size: 16px; font-weight: 600; }
+.sz-key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--mute); margin-bottom: 8px; }
+.sz-key i { display: inline-block; width: 22px; height: 10px; margin-right: 6px; vertical-align: baseline; }
+.sz-key .o { background: #dfe8e1; } .sz-key .g { background: var(--accent); } .sz-key .h { width: 2px; height: 12px; background: #b3261e; }
+.sz { border-top: 1px solid var(--line); }
+.sz-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.sz-name { font-weight: 600; font-size: 16px; }
+.sz-name em { font-style: normal; font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-left: 8px; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; }
+.sz-name em.zu { background: var(--accent); color: #fff; }
+.sz-min { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.sz-bar { grid-column: 1 / -1; position: relative; height: 14px; background: #dfe8e1; margin: 4px 0 2px; }
+.sz-bar span { position: absolute; top: 0; bottom: 0; background: var(--accent); }
+.sz-bar u { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.75); }
+.sz-bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #b3261e; }
+.sz-txt { grid-column: 1 / -1; font-size: 13.5px; color: var(--mute); }
+.sz-txt b { color: var(--ink); font-weight: 600; }
+.sz-head { display: none; }
+.sz-mon { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 11px; color: var(--mute); text-align: center; letter-spacing: .04em; }
+.sz-mrow { padding: 8px 0 4px; border-bottom: 1px solid var(--hair); }
+.fo { display: grid; grid-template-columns: 1fr; gap: 26px 48px; }
+.fo h3 { font-size: 16px; margin-bottom: 4px; }
+.fo ul.plain > li { padding: 8px 0 8px 18px; font-size: 15px; }
+.fo ul.plain > li::before { top: 1.1em; }
+.fo p { font-size: 15px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
+
 /* Lightbox */
 #lb { position: fixed; inset: 0; z-index: 1000; background: rgba(250,250,250,.98); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; }
 #lb[hidden] { display: none; }
@@ -124,7 +154,12 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
   .cols { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: repeat(3, 1fr); }
   .videos { grid-template-columns: 1fr 1fr; }
-  .dates { grid-template-columns: 1fr 1fr 1fr; gap: 0 32px; }
+  .dates, .sz-sum { grid-template-columns: 1fr 1fr 1fr; gap: 0 32px; }
+  .fo { grid-template-columns: 1fr 1fr; }
+  .sz-row { grid-template-columns: 250px 56px minmax(0, 1fr) 235px; gap: 0 18px; align-items: center; }
+  .sz-bar, .sz-txt { grid-column: auto; margin: 0; }
+  .sz-mrow { display: grid; grid-template-columns: 250px 56px minmax(0, 1fr) 235px; gap: 0 18px; }
+  .sz-mrow .sz-mon { grid-column: 3; }
 }
 @media (min-width: 1000px) {
   .map-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 36px; align-items: start; }
@@ -138,13 +173,15 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
 
 <header class="top">
   <div class="wrap">
-    <div class="kicker">Öffentliche Ausschreibung – Fischwasser zu verpachten</div>
+    <div class="kicker">Jahreskarte 2027 · Hauserwasser</div>
     <h1>Krems samt Fischlmayrbach</h1>
-    <p class="sub">Bezirk Linz-Land (OÖ Zentralraum) · Fischereibuch Ordnungsnummer 30/5</p>
+    <p class="sub">Neuhofen an der Krems &amp; Piberbach · Saisonkarte 01.01. bis 31.12.2027 · € 500</p>
     <div class="actions">
-      <a class="btn solid" data-pdf href="#" download>Ausschreibung als PDF (1 Seite)</a>
+      <a class="btn solid" data-mail href="#">Jahreskarte anfragen</a>
+      <a class="btn" href="#schonzeiten">Schonzeiten &amp; Mindestmaße</a>
+      <a class="btn" href="#ordnung">Fischereiordnung</a>
       <a class="btn" href="#karte">Streckenkarte</a>
-      <a class="btn" data-mail href="#">Angebot per E-Mail</a>
+      <a class="btn" data-pdf href="#" download>Aushang als PDF</a>
     </div>
   </div>
 </header>
@@ -157,6 +194,23 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
       <img src="/fischwasser/media/photos/Hechttuempel.jpg" alt="Tiefer Gumpen mit Blockwurf am Ufer" loading="lazy">
     </div>
   </div>
+
+  <section id="jahreskarte">
+    <h2>Jahreskarte 2027</h2>
+    <p class="note">Die ausgeschriebene Verpachtung wird nicht durchgeführt. Stattdessen werden für die Saison 2027 Jahreskarten vergeben.</p>
+    <div class="dates">
+      <div><small>Preis</small><b>€ 500</b><small>Jahreskarte (Saisonkarte) 2027</small></div>
+      <div><small>Saison</small><b>01.01. bis 31.12.2027</b><small>unter Beachtung der Schonzeiten</small></div>
+      <div><small>Revier</small><b>ca. 3.000 m Krems</b><small>samt Fischlmayrbach, ca. 1,5 km</small></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Fischtage</dt><dd>Höchstens 3 Fischtage pro Woche und 36 Fischtage pro Saison</dd></div>
+      <div><dt>Entnahme</dt><dd>Höchstens 3 Salmoniden pro Tag und 60 pro Saison; Details in der <a href="#ordnung">Fischereiordnung</a></dd></div>
+      <div><dt>Gästekarten</dt><dd>3 Gästekarten pro Jahr zu je € 40; der Gast fischt gemeinsam mit dem Lizenznehmer</dd></div>
+      <div><dt>Voraussetzung</dt><dd>Gültige Fischerkarte</dd></div>
+      <div><dt>Anfrage</dt><dd><a data-mail href="#">hauserwasser@gmail.com</a> · <a href="tel:+436704001287">0670 400 12 87</a></dd></div>
+    </dl>
+  </section>
 
   <section id="eckdaten">
     <h2>Eckdaten &amp; Reviergrenzen (lt. Fischereibuch)</h2>
@@ -208,58 +262,87 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     <div class="videos" id="videos"></div>
   </section>
 
-  <section id="konditionen">
-    <h2>Pachtkonditionen &amp; Nebenkosten</h2>
-    <dl class="facts">
-      <div><dt>Pachtbeginn</dt><dd>01.01.2027 (oder nach Vereinbarung)</dd></div>
-      <div><dt>Pachtdauer</dt><dd>Mindestens 6 Jahre gemäß Oö. Fischereigesetz (längere Bindung nach Vereinbarung möglich)</dd></div>
-      <div><dt>Pachtzins &amp; Zahlungsweise</dt><dd>Vergabe nach dem Bestbieterprinzip gegen verbindliches schriftliches Angebot (Angabe als Jahrespachtzins in EUR; Zahlung jährlich im Voraus)</dd></div>
-      <div><dt>Wertsicherung</dt><dd>Vereinbarung einer laufenden Wertsicherung nach dem Verbraucherpreisindex (VPI) der Statistik Austria</dd></div>
-      <div><dt>Vom Pächter zusätzlich zu tragende Kosten &amp; Pflichten</dt><dd><span>Gesetzliche Revierbeiträge sowie allfällige sonstige gesetzliche Abgaben</span><span>Gesetzliche Bewirtschaftungs- und Besatzpflicht gemäß Oö. Fischereigesetz</span><span>Gesetzliche Vertragsvergebührung (Rechtsgeschäftsgebühr) sowie allfällige Kosten der Vertragserrichtung</span></dd></div>
-      <div><dt>Vertragsgrundlage</dt><dd>Abschluss auf Basis des aktuellen Musterpachtvertrages des Oö. Landesfischereiverbandes; behördliche Anzeige bzw. Eintragung bei der BH Linz-Land vorbehalten</dd></div>
-    </dl>
-  </section>
-
-  <section id="angebot">
-    <h2>Anforderungen an ein verbindliches Angebot</h2>
-    <p class="lead">Für eine Berücksichtigung muss das schriftliche Angebot vollständig folgende Angaben und Nachweise enthalten:</p>
-    <div class="dates">
-      <div><small>Angebotsfrist</small><b>21.12.2026, 12:00 Uhr</b><small>einlangend bis spätestens</small></div>
-      <div><small>Bindefrist</small><b>31.12.2026</b><small>Angebot verbindlich bis mindestens</small></div>
-      <div><small>Pachtbeginn</small><b>01.01.2027</b><small>oder nach Vereinbarung</small></div>
+  <section id="schonzeiten">
+    <h2>Schonzeiten &amp; Mindestmaße</h2>
+    <p class="lead">Gefischt werden kann ab 1. Jänner. Welche Fischart entnommen werden darf, bestimmen die Schonzeiten und Mindestmaße des Hauserwassers.</p>
+    <div class="sz-sum">
+      <div><small>Ab 1. Jänner offen</small><b>Aitel, Barbe, Karpfen, Hecht, Äsche, Zander, Flussbarsch</b><small>jeweils bis zum Beginn der Schonzeit</small></div>
+      <div><small>Ab 16. März offen</small><b>Bachforelle, Regenbogenforelle, Saibling</b><small>Mindestmaß 26 cm</small></div>
+      <div><small>Ganzjährig geschont</small><b>Huchen</b><small>darf nicht entnommen werden</small></div>
     </div>
-    <ul class="plain">
-      <li>Vollständige Bieterdaten: Name, Anschrift, Telefonnummer und E-Mail-Adresse (bei Vereinen/juristischen Personen zusätzlich ZVR-Zahl und zeichnungsberechtigte Organe)</li>
-      <li>Gebotener Jahrespachtzins in EUR (eindeutig beziffert) sowie gewünschte Pachtdauer (mind. 6 Jahre)</li>
-      <li>Nachweis der gesetzlichen Pächterfähigkeit gemäß Oö. Fischereigesetz: Kopie der gültigen oberösterreichischen Fischerkarte samt Nachweis über den absolvierten Bewirtschafterkurs (bzw. Nachweis der gesetzlichen Ausnahmeberechtigung; bei Vereinen für den bestellten Bewirtschafter)</li>
-      <li>Kurze Vorstellung und geplante Bewirtschaftungsform (z. B. Eigenbewirtschaftung oder Lizenzausgabe)</li>
-      <li>Angebotsfrist: Einlangend bis spätestens 21.12.2026, 12:00 Uhr</li>
-      <li>Bindefrist: Das Angebot ist verbindlich bis mindestens 31.12.2026</li>
-    </ul>
+    <div class="sz-key"><span><i class="o"></i>Fang erlaubt</span><span><i class="g"></i>Schonzeit</span><span><i class="h"></i>heute</span></div>
+    <div class="sz" id="sz"></div>
+    <p class="map-note">Schonzeiten und Mindestmaße laut Fischereierlaubnis Hauserwasser. Untermaßige und geschonte Fische sind schonend zurückzusetzen.</p>
   </section>
 
-  <section id="rechtliches">
-    <h2>Rechtliche Hinweise zur Ausschreibung</h2>
-    <ul class="plain">
-      <li>Diese Ausschreibung stellt eine unverbindliche Einladung zur Angebotslegung dar. Die Verpächter sind nicht verpflichtet, das höchste oder überhaupt ein Angebot anzunehmen, und behalten sich vor, Angebote ohne Angabe von Gründen abzulehnen oder die Vergabe jederzeit abzubrechen.</li>
-      <li>Besichtigung &amp; Gewährleistung: Eine eigenständige Besichtigung der Strecke vor Angebotslegung wird ausdrücklich empfohlen. Die Verpächter übernehmen keine Gewähr für einen bestimmten Fischbestand, die Ertragskraft oder künftige wasserwirtschaftliche bzw. ökologische Entwicklungen.</li>
-    </ul>
+  <section id="ordnung">
+    <h2>Fischereiordnung Hauserwasser</h2>
+    <div class="fo">
+      <div><h3>Saison &amp; Zeiten</h3>
+        <p>Fischfang von 1. Jänner bis 31. Dezember 2027 unter Beachtung der Schonzeiten. Der Fischfang beginnt mit Sonnenaufgang und endet nach Sonnenuntergang.</p>
+        <h3 style="margin-top:22px">Fangquoten</h3>
+        <ul class="plain">
+          <li>Höchstens 3 Fischtage pro Woche und 36 Fischtage pro Saison</li>
+          <li>Höchstens 3 Salmoniden pro Tag (Bachforelle, Regenbogenforelle, Saibling, Äsche) und 60 pro Saison</li>
+          <li>Höchstens 1 karpfenartiger Fisch pro Tag (Karpfen, Barbe, Näsling)</li>
+          <li>Hecht und Zander: je 1 Stück pro Jahr</li>
+          <li>Aitel, Hasel, Barsch: ohne Beschränkung</li>
+          <li>Nach Erreichen der Fangquote ist das Fischen sofort einzustellen</li>
+        </ul>
+      </div>
+      <div><h3>Erlaubte Techniken</h3>
+        <ul class="plain">
+          <li>Spinnfischen und Blinkern (nur mit Einzelhaken)</li>
+          <li>Fliegenfischen</li>
+          <li>Ansitzangeln (Stoppel, Grundblei, Futterkorb)</li>
+          <li>Nur eine Angelrute pro Fischtag</li>
+          <li>Alle Haken widerhakenlos oder mit angedrücktem Widerhaken</li>
+        </ul>
+        <h3 style="margin-top:22px">Nicht erlaubt</h3>
+        <ul class="plain">
+          <li>Anfüttern</li>
+          <li>Legangeln und Tiroler Hölzl</li>
+          <li>Drillinge und Mehrfachhaken</li>
+          <li>Lebende Köderfische</li>
+          <li>Hältern von Fischen</li>
+        </ul>
+      </div>
+      <div><h3>Wichtige Regeln</h3>
+        <ul class="plain">
+          <li>Entnommene Fische sofort in die Fangstatistik eintragen</li>
+          <li>Fische vor dem Abhaken waidgerecht töten</li>
+          <li>Untermaßige und geschonte Fische schonend zurücksetzen</li>
+          <li>Unterfangkescher, Hakenlöser und Maßband immer mitführen</li>
+          <li>Laichende Fische nicht befischen, Laichplätze nicht bewaten</li>
+          <li>Der Huchen ist ganzjährig geschont</li>
+        </ul>
+      </div>
+      <div><h3>Am Wasser</h3>
+        <ul class="plain">
+          <li>Fahrverbote entlang der Krems einhalten</li>
+          <li>Alle Abfälle restlos mitnehmen</li>
+        </ul>
+        <h3 style="margin-top:22px">Gästekarten</h3>
+        <p>Lizenznehmer können dreimal im Jahr eine Gästekarte ausgeben. Das Fischen ist für den Gast nur gemeinsam mit dem Lizenznehmer gestattet. Preis pro Gästekarte: € 40.</p>
+      </div>
+    </div>
   </section>
 
   <section id="kontakt">
-    <h2>Kontakt &amp; Angebotseinreichung</h2>
+    <h2>Kontakt &amp; Anfrage</h2>
     <div class="offer">
-      <p>Schriftliche, verbindliche Angebote inklusive aller erforderlichen Nachweise richten Sie bitte per E-Mail an:</p>
-      <a class="mail" data-mail href="#">office@ghauser.at</a>
+      <p>Anfragen zur Jahreskarte 2027 richten Sie bitte an Georg Hauser:</p>
+      <a class="mail" data-mail href="#">hauserwasser@gmail.com</a>
+      <p>Telefon <a href="tel:+436704001287">0670 400 12 87</a></p>
       <div class="actions">
-        <a class="btn solid" data-mail href="#">Angebot per E-Mail senden</a>
-        <a class="btn" data-pdf href="#" download>Ausschreibung als PDF (1 Seite)</a>
+        <a class="btn solid" data-mail href="#">Jahreskarte per E-Mail anfragen</a>
+        <a class="btn" data-pdf href="#" download>Aushang als PDF</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">Fischwasser Krems samt Fischlmayrbach · Fischereibuch BH Linz-Land, ONr. 30/5 · Karten: basemap.at · Stand Dezember 2026</div></footer>
+<footer><div class="wrap">Fischwasser Krems samt Fischlmayrbach · Fischereibuch BH Linz-Land, ONr. 30/5 · Karten: basemap.at · Jahreskarte 2027 · Stand Dezember 2026</div></footer>
 
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
   <img id="lbImg" alt="">
@@ -313,6 +396,42 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     vid.controls = true; vid.setAttribute('playsinline', ''); vid.preload = 'metadata'; vid.poster = V + v.poster; vid.src = V + v.datei;
     fig.appendChild(vid); fig.appendChild(el('figcaption', null, v.titel)); return fig;
   }
+
+  // Schonzeiten & Mindestmaße (lt. Fischereierlaubnis Hauserwasser): Name, Mindestmaß cm, Schonzeit von, bis (MM-TT), Hinweis
+  var SZ = [
+    ['Bachforelle', 26, '09-16', '03-15', '3 Salmoniden je Tag'],
+    ['Regenbogenforelle', 26, '12-01', '03-15', '3 Salmoniden je Tag'],
+    ['Saibling', 26, '09-16', '03-15', '3 Salmoniden je Tag'],
+    ['Äsche', 30, '03-01', '04-30', '3 Salmoniden je Tag'],
+    ['Aitel (Döbel)', 25, '03-16', '05-31', 'ohne Beschränkung'],
+    ['Barbe', 35, '04-16', '05-31', '1 Karpfenartiger je Tag'],
+    ['Karpfen', 35, '05-01', '05-31', '1 Karpfenartiger je Tag'],
+    ['Hecht', 60, '02-01', '04-30', '1 Stück je Jahr'],
+    ['Zander', 50, '03-01', '04-30', '1 Stück je Jahr'],
+    ['Flussbarsch', 10, '03-01', '04-30', 'ohne Beschränkung'],
+    ['Huchen', null, '01-01', '12-31', 'keine Entnahme']
+  ];
+  (function () {
+    var ML = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], box = document.getElementById('sz');
+    function doy(s) { var m = +s.slice(0, 2), d = +s.slice(3), n = 0; for (var i = 0; i < m - 1; i++) n += ML[i]; return n + d; }
+    function dm(s) { return s.slice(3) + '.' + s.slice(0, 2) + '.'; }
+    var now = new Date(), today = doy(('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + Math.min(now.getDate(), ML[now.getMonth()])).slice(-2));
+    var mr = el('div', 'sz-mrow'), mon = el('div', 'sz-mon'); 'JFMAMJJASOND'.split('').forEach(function (c) { mon.appendChild(el('span', null, c)); }); mr.appendChild(mon); box.appendChild(mr);
+    SZ.forEach(function (r) {
+      var a = doy(r[2]), b = doy(r[3]), all = a === 1 && b === 365, segs = a <= b ? [[a, b]] : [[a, 365], [1, b]];
+      var closed = segs.some(function (s) { return today >= s[0] && today <= s[1]; });
+      var row = el('div', 'sz-row'), name = el('div', 'sz-name', r[0]);
+      name.appendChild(el('em', closed ? 'zu' : '', closed ? 'geschont' : 'offen'));
+      row.appendChild(name); row.appendChild(el('div', 'sz-min', r[1] ? r[1] + ' cm' : '–'));
+      var bar = el('div', 'sz-bar'); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', all ? 'ganzjährig geschont' : 'Schonzeit ' + dm(r[2]) + ' bis ' + dm(r[3]));
+      segs.forEach(function (s) { var sp = el('span'); sp.style.left = ((s[0] - 1) / 365 * 100) + '%'; sp.style.width = ((s[1] - s[0] + 1) / 365 * 100) + '%'; bar.appendChild(sp); });
+      var acc = 0; for (var i = 0; i < 11; i++) { acc += ML[i]; var u = el('u'); u.style.left = (acc / 365 * 100) + '%'; bar.appendChild(u); }
+      var t = el('s'); t.style.left = ((today - 0.5) / 365 * 100) + '%'; bar.appendChild(t);
+      row.appendChild(bar);
+      var txt = el('div', 'sz-txt'); txt.appendChild(el('b', null, all ? 'ganzjährig geschont' : 'Schonzeit ' + dm(r[2]) + ' – ' + dm(r[3]))); txt.appendChild(document.createTextNode(' · ' + r[4]));
+      row.appendChild(txt); box.appendChild(row);
+    });
+  })();
 
   // Weitere Eindrücke + Videos ohne Abschnitt
   gallery(document.getElementById('more'), D.weitere);

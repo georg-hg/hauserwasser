@@ -17,9 +17,9 @@
 window.FISCHWASSER = {
   url: "https://hauserwasser-client.onrender.com/fischwasser",
   basis: "/fischwasser/",   // Unterpfad, unter dem dieser Ordner am Server liegt
-  pdf: "media/Ausschreibung_Fischwasser_Krems_ONr_30-5.pdf",
-  email: "office@ghauser.at",
-  betreff: "Verbindliches Pachtangebot – Fischwasser Krems ONr. 30/5",
+  pdf: "media/Jahreskarte_2027_Hauserwasser.pdf",
+  email: "hauserwasser@gmail.com",
+  betreff: "Anfrage Jahreskarte 2027 – Hauserwasser",
 
   grenzen: {
     oben: { titel: "Obergrenze: ehemaliger Lindlmair-Infang", punkte: [[48.117336, 14.210773], [48.117132, 14.211036]] },
