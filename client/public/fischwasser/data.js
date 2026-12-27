@@ -77,25 +77,7 @@ window.FISCHWASSER = {
       [48.130640, 14.226017]
     ],
 
-  fischlmayrbach: [
-      [48.126219, 14.205140],
-      [48.126004, 14.205301],
-      [48.125503, 14.205461],
-      [48.125001, 14.205569],
-      [48.124572, 14.205783],
-      [48.124357, 14.207071],
-      [48.124285, 14.208144],
-      [48.124070, 14.209217],
-      [48.123497, 14.209646],
-      [48.122853, 14.210290],
-      [48.122208, 14.211148],
-      [48.121671, 14.211899],
-      [48.121435, 14.212391],
-      [48.120970, 14.213356],
-      [48.120683, 14.215073],
-      [48.120433, 14.216146],
-      [48.120218, 14.216790]
-    ],
+  fischlmayrbach: [],   // wird nicht befischt (nur Laich- und Aufzuchtgewässer), daher nicht in der Karte
 
   abschnitte: [
     {
@@ -145,16 +127,6 @@ window.FISCHWASSER = {
         {"datei": "Felbermayr_Reit_Land.jpg", "vorschau": "Felbermayr_Reit_Land_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr-Reit vom Ufer"},
         {"datei": "Felbermayr_Reit_Neuhofen.jpg", "vorschau": "Felbermayr_Reit_Neuhofen_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr-Reit, Blick Richtung Neuhofen"},
         {"datei": "Felbermayr_Reit_Luftbild.jpg", "vorschau": "Felbermayr_Reit_Luftbild_k.jpg", "breite": 1800, "hoehe": 1350, "titel": "Felbermayr-Reit, Luftbild"}
-      ],
-      videos: []
-    },
-    {
-      id: "fischlmayrbach", nr: 5,
-      titel: "Zubringer Fischlmayrbach",
-      text: "Ca. 1,5 km langer, 1,5–2 m breiter Zubringer vom Ursprung in der Marktgemeinde Neuhofen an der Krems bis zur Mündung in die Krems. Natürliches Laich- und Aufzuchtgewässer.",
-      marker: [48.120683, 14.215073], von: null, bis: null,
-      fotos: [
-        {"datei": "Muendung_Fischlmayrbach.jpg", "vorschau": "Muendung_Fischlmayrbach_k.jpg", "breite": 1600, "hoehe": 1200, "titel": "Mündung des Fischlmayrbaches in die Krems, Luftbild"}
       ],
       videos: []
     }
