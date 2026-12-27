@@ -208,7 +208,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
 
   <section id="jahreskarte">
     <h2>Jahreskarte 2027</h2>
-    <p class="note">Die ausgeschriebene Verpachtung wird nicht durchgeführt. Stattdessen werden für die Saison 2027 Jahreskarten vergeben.</p>
+    <p class="note">Das Hauserwasser zählt zu den schönsten Abschnitten im unteren Kremstal: rund drei Kilometer naturbelassene, nie begradigte Krems zwischen Piberbach und dem Neuhofner Wehr. Der Fluss zieht hier in freien Bögen durch Auwald und Wiesen, mit Schotterbänken, rasch überströmten Rauschen, tiefen Gumpen und einem ruhigen Staubereich. Für Fliegen- und Spinnfischer wechselt das Wasser alle paar Schritte seinen Charakter; Forellen, Äschen, Aitel und Barben finden hier Deckung, Strömung und Tiefe.</p>
     <div class="dates">
       <div><small>Preis</small><b>€ 500</b><small>Jahreskarte (Saisonkarte) 2027</small></div>
       <div><small>Saison</small><b>01.01. bis 31.12.2027</b><small>unter Beachtung der Schonzeiten</small></div>
@@ -276,8 +276,8 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     <h2>Schonzeiten &amp; Mindestmaße</h2>
     <p class="lead">Gefischt werden kann ab 1. Jänner. Welche Fischart entnommen werden darf, bestimmen die Schonzeiten und Mindestmaße des Hauserwassers.</p>
     <div class="sz-sum">
-      <div><small>Ab 1. Jänner offen</small><b>Aitel, Barbe, Karpfen, Hecht, Äsche, Zander, Flussbarsch</b><small>jeweils bis zum Beginn der Schonzeit</small></div>
-      <div><small>Ab 16. März offen</small><b>Bachforelle, Regenbogenforelle, Saibling</b><small>Mindestmaß 26 cm</small></div>
+      <div><small>Ab 1. Jänner offen</small><b>Aitel, Barbe, Hecht, Äsche</b><small>jeweils bis zum Beginn der Schonzeit</small></div>
+      <div><small>Ab 16. März offen</small><b>Bachforelle, Regenbogenforelle</b><small>Mindestmaß 26 cm</small></div>
       <div><small>Ganzjährig geschont</small><b>Huchen</b><small>darf nicht entnommen werden</small></div>
     </div>
     <div class="sz-key"><span><i class="o"></i>Fang erlaubt</span><span><i class="g"></i>Schonzeit</span><span><i class="h"></i>heute</span></div>
@@ -293,10 +293,10 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
         <h3 style="margin-top:22px">Fangquoten</h3>
         <ul class="plain">
           <li>Höchstens 3 Fischtage pro Woche und 36 Fischtage pro Saison</li>
-          <li>Höchstens 3 Salmoniden pro Tag (Bachforelle, Regenbogenforelle, Saibling, Äsche) und 60 pro Saison</li>
-          <li>Höchstens 1 karpfenartiger Fisch pro Tag (Karpfen, Barbe, Näsling)</li>
-          <li>Hecht und Zander: je 1 Stück pro Jahr</li>
-          <li>Aitel, Hasel, Barsch: ohne Beschränkung</li>
+          <li>Höchstens 3 Salmoniden pro Tag (Bachforelle, Regenbogenforelle, Äsche) und 60 pro Saison</li>
+          <li>Höchstens 1 Barbe oder 1 Näsling pro Tag</li>
+          <li>Hecht: 1 Stück pro Jahr</li>
+          <li>Aitel und Hasel: ohne Beschränkung</li>
           <li>Nach Erreichen der Fangquote ist das Fischen sofort einzustellen</li>
         </ul>
       </div>
@@ -412,14 +412,10 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
   var SZ = [
     ['Bachforelle', 26, '09-16', '03-15', '3 Salmoniden je Tag'],
     ['Regenbogenforelle', 26, '12-01', '03-15', '3 Salmoniden je Tag'],
-    ['Saibling', 26, '09-16', '03-15', '3 Salmoniden je Tag'],
     ['Äsche', 30, '03-01', '04-30', '3 Salmoniden je Tag'],
     ['Aitel (Döbel)', 25, '03-16', '05-31', 'ohne Beschränkung'],
-    ['Barbe', 35, '04-16', '05-31', '1 Karpfenartiger je Tag'],
-    ['Karpfen', 35, '05-01', '05-31', '1 Karpfenartiger je Tag'],
+    ['Barbe', 35, '04-16', '05-31', '1 Stück je Tag'],
     ['Hecht', 60, '02-01', '04-30', '1 Stück je Jahr'],
-    ['Zander', 50, '03-01', '04-30', '1 Stück je Jahr'],
-    ['Flussbarsch', 10, '03-01', '04-30', 'ohne Beschränkung'],
     ['Huchen', null, '01-01', '12-31', 'keine Entnahme']
   ];
   (function () {
