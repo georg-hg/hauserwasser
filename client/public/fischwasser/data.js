@@ -26,6 +26,16 @@ window.FISCHWASSER = {
     unten: { titel: "Untergrenze: 50 m oberhalb des Obermühlwehres, Fluss-km 17,070", punkt: [48.13064, 14.226017] }
   },
 
+  // Orientierung an den Reviergrenzen (Beschriftung in der Karte)
+  orientierung: { oben: "Obergrenze · Höhe Hundesportarena / Brunnmayr-Halle", unten: "Untergrenze · Neuhofner Wehr" },
+
+  // Parkmöglichkeiten: punkte = [Breite, Länge]; Lage nach Angaben des Fischereiberechtigten
+  parken: [
+    { nr: "P1", titel: "Naturfreundeheim / Sunsetgarden", start: "Start Untergrenze", text: "Parken beim Naturfreundeheim (Sunsetgarden) an der Piberbacher-Austraße, wenige Schritte zur Untergrenze beim Neuhofner Wehr.", punkte: [[48.13062, 14.22793]] },
+    { nr: "P2", titel: "Bahndamm", start: "Start Felbermayr-Reit", text: "Zufahrt über die Bahnbegleitstraße, Parken am Bahndamm.", punkte: [[48.12404, 14.22616], [48.12295, 14.22466]] },
+    { nr: "P3", titel: "Hundesportarena Fischen", start: "Start Obergrenze", text: "Parken bei der Hundesportarena Fischen neben der Brunnmayr-Halle.", punkte: [[48.11888, 14.20958]] }
+  ],
+
   krems: [
       [48.117231, 14.210889],
       [48.117567, 14.211640],

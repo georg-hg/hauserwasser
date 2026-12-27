@@ -74,8 +74,19 @@ ul.plain ul li::before { content: ""; position: absolute; left: 0; top: 0.8em; w
 .leaflet-bar, .leaflet-bar a, .leaflet-control-attribution { border-radius: 0 !important; box-shadow: none !important; }
 .leaflet-bar { border: 1px solid var(--ink) !important; }
 .leaflet-bar a { color: var(--ink); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--ink); }
+.leaflet-popup-content { font: 14px/1.4 var(--sans); margin: 10px 12px; }
 .pin { width: 26px; height: 26px; background: #fff; border: 1.5px solid var(--accent); color: var(--accent); font: 600 13px/23px var(--sans); text-align: center; }
 .pin.on { background: var(--accent); color: #fff; }
+.pin.p { background: #1A1A1A; border-color: #1A1A1A; color: #fff; font-size: 11px; }
+.map-zoom { position: absolute; right: 10px; bottom: 26px; z-index: 500; border: 1px solid var(--ink); background: #fff; color: var(--ink); font: 600 13px var(--sans); padding: 9px 12px; cursor: pointer; }
+.map-zoom:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.map-box.full .map-zoom { display: none; }
+.map-box.full .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; font-size: 22px; }
+ol.sections.park { margin-top: 22px; border-top: 1px solid var(--line); }
+ol.sections.park button { grid-template-columns: 30px 1fr; }
+ol.sections.park small { display: block; font-size: 13px; color: var(--mute); font-weight: 400; }
+.park-h { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--accent); margin-top: 26px; }
 .lbl { width: max-content; font: 500 11px/1.2 var(--sans); color: var(--ink); background: rgba(255,255,255,.92); border: 1px solid var(--ink); padding: 3px 6px; white-space: nowrap; }
 .map-note { font-size: 12.5px; color: var(--mute); margin-top: 8px; max-width: none; }
 ol.sections { list-style: none; border-top: 1px solid var(--hair); }
@@ -244,12 +255,13 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
       <div>
         <div class="map-box" id="mapBox">
           <div id="map" role="application" aria-label="Karte der Strecke"></div>
+          <button type="button" class="map-zoom" id="fsOpen2">Karte vergrößern</button>
           <div class="fs-top"><button type="button" data-base2="grau" aria-pressed="true">Grau</button><button type="button" data-base2="ortho" aria-pressed="false">Luftbild</button><button type="button" id="fsClose">Vollbild schließen</button></div>
           <div class="fs-info" id="fsInfo" hidden><b id="fsNr"></b><span id="fsTitle"></span><button type="button" id="fsDetail">Beschreibung und Fotos</button></div>
         </div>
-        <p class="map-note">Krems ca. 3.000 m. Linienführung und Lage der Abschnitte sind von der Karte abgegriffen und dienen der Orientierung; maßgeblich sind die Angaben im Fischereibuch. Über «Vollbild» lässt sich die Karte groß öffnen und frei verschieben.</p>
+        <p class="map-note">Krems ca. 3.000 m. Linienführung und Lage der Abschnitte sind von der Karte abgegriffen und dienen der Orientierung; maßgeblich sind die Angaben im Fischereibuch. Über «Karte vergrößern» öffnet sich die Karte im Vollbild; dort lässt sie sich frei verschieben und mit den Tasten + und −, dem Mausrad oder zwei Fingern vergrößern. P1 bis P3 sind Parkmöglichkeiten.</p>
       </div>
-      <ol class="sections" id="list"></ol>
+      <div><ol class="sections" id="list"></ol><div class="park-h">Anfahrt &amp; Parken</div><ol class="sections park" id="park" style="margin-top:10px"></ol></div>
     </div>
     <div id="detail" aria-live="polite"></div>
   </section>
@@ -443,8 +455,8 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
   map.attributionControl.setPrefix(false);
   var att = 'Grundkarte: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a>';
   var bases = {
-    grau: L.tileLayer('https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png', { maxZoom: 19, attribution: att }),
-    ortho: L.tileLayer('https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', { maxZoom: 19, attribution: att })
+    grau: L.tileLayer('https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png', { maxZoom: 21, maxNativeZoom: 19, attribution: att }),
+    ortho: L.tileLayer('https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', { maxZoom: 21, maxNativeZoom: 19, attribution: att })
   };
   bases.grau.addTo(map);
   function setBase(k) {
@@ -463,19 +475,22 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     L.circleMarker(p, { radius: 4, color: ACC, weight: 2, fillColor: '#fff', fillOpacity: 1, interactive: false }).addTo(map);
     L.marker(p, { interactive: false, icon: L.divIcon({ className: '', html: '<div class="lbl">' + label + '</div>', iconSize: [0, 0], iconAnchor: dir === 'l' ? [-10, 8] : [-10, 8] }) }).addTo(map);
   }
-  var o = D.grenzen.oben.punkte; tick([(o[0][0] + o[1][0]) / 2, (o[0][1] + o[1][1]) / 2], 'Obergrenze');
-  tick(D.grenzen.unten.punkt, 'Untergrenze');
+  var o = D.grenzen.oben.punkte; tick([(o[0][0] + o[1][0]) / 2, (o[0][1] + o[1][1]) / 2], (D.orientierung || {}).oben || 'Obergrenze');
+  tick(D.grenzen.unten.punkt, (D.orientierung || {}).unten || 'Untergrenze');
+  var parkPts = []; (D.parken || []).forEach(function (p) { p.punkte.forEach(function (q) { parkPts.push(q); }); });
+  all = all.concat(parkPts);
   var bounds = L.latLngBounds(all).pad(0.06); map.fitBounds(bounds);
 
   // Vollbild
   var box = document.getElementById('mapBox'), full = false;
   function setFull(on) {
     full = on; box.classList.toggle('full', on); document.body.style.overflow = on ? 'hidden' : '';
-    if (on) { map.dragging.enable(); map.scrollWheelZoom.enable(); } else { if (L.Browser.mobile) map.dragging.disable(); map.scrollWheelZoom.disable(); }
+    if (on) { map.dragging.enable(); map.scrollWheelZoom.enable(); map.touchZoom.enable(); map.doubleClickZoom.enable(); } else { if (L.Browser.mobile) map.dragging.disable(); map.scrollWheelZoom.disable(); }
     setTimeout(function () { map.invalidateSize(); if (!cur || !on) map.fitBounds(bounds, { animate: false }); else focusOn(cur); }, 60);
     if (on) document.getElementById('fsClose').focus(); else document.getElementById('fsOpen').focus();
   }
   document.getElementById('fsOpen').onclick = function () { setFull(true); };
+  document.getElementById('fsOpen2').onclick = function () { setFull(true); };
   document.getElementById('fsClose').onclick = function () { setFull(false); };
   document.getElementById('fsDetail').onclick = function () { setFull(false); setTimeout(function () { detail.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && full && lb.hidden) setFull(false); });
@@ -491,6 +506,19 @@ footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 18px 0 40
     li.appendChild(b); list.appendChild(li);
   });
   bach.on('click', function () { select('fischlmayrbach', true); });
+  // Parkmöglichkeiten
+  var parkList = document.getElementById('park');
+  (D.parken || []).forEach(function (p) {
+    var ms = p.punkte.map(function (q) {
+      var m = L.marker(q, { icon: L.divIcon({ className: '', html: '<div class="pin p">' + p.nr + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }), title: p.nr + ' ' + p.titel + ' – ' + p.start, alt: 'Parken ' + p.titel, keyboard: true, zIndexOffset: -100 }).addTo(map);
+      m.bindPopup('<b>' + p.nr + ' · ' + p.titel + '</b><br>' + p.start + '<br>' + p.text, { closeButton: false, className: 'pk' });
+      return m;
+    });
+    var li = el('li'), b = el('button'); b.type = 'button';
+    b.appendChild(el('b', null, p.nr)); var sp = el('span', null, p.titel + ' – ' + p.start); sp.appendChild(el('small', null, p.text)); b.appendChild(sp);
+    b.onclick = function () { map.flyToBounds(L.latLngBounds(p.punkte).pad(0.5), { maxZoom: 17, duration: 0.6 }); ms[0].openPopup(); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    li.appendChild(b); parkList.appendChild(li);
+  });
 
   function segOf(s) { return s.von != null && s.bis != null ? D.krems.slice(s.von, s.bis + 1) : (s.id === 'fischlmayrbach' ? D.fischlmayrbach : []); }
   function focusOn(id) {
